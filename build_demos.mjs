@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 // 데모 암호화 빌드.
 //   DEMO_PASSWORD='...' node build_demos.mjs
 //
@@ -14,7 +15,9 @@ import path from 'node:path';
 import os from 'node:os';
 import tty from 'node:tty';
 
-const HERE = path.dirname(new URL(import.meta.url).pathname);
+// fileURLToPath 여야 한다 — URL.pathname 은 한글 경로를 %E1%84… 로 남겨 매니페스트를 못 찾고
+//   '비번이 바뀌었다' 로 오판했다 (11-30, iCloud '문서 - …' 폴더로 옮긴 뒤)
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LIST = path.join(HERE, 'private/demos_list.json');
 const CACHE = path.join(HERE, 'private/cache.json');
 const ENC = path.join(HERE, 'demos/enc');
