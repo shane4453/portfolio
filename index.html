@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shane — Songwriter · Producer</title>
-<meta name="description" content="Shane — songwriter and producer based in Seoul. Credits with The Rose, TNX (P NATION), MIUSA and Woo Jin Young.">
+<meta name="description" content="K-pop and R&B production, arrangement and remote guitar recording by Shane in Seoul. Credits with The Rose, TNX (P NATION), MIUSA and Woo Jin Young.">
 <meta property="og:title" content="Shane — Songwriter · Producer">
 <meta property="og:description" content="Credits with The Rose, TNX (P NATION), MIUSA and Woo Jin Young">
 <meta property="og:image" content="https://prodshane.com/img/4.jpg">
@@ -20,6 +20,7 @@
 <header class="top">
   <a class="mark" href="#top">Shane</a>
   <nav>
+    <a href="#services">Services</a>
     <a href="#credits">Credits</a>
     <a href="#videos">Videos</a>
     <a href="demo.html">Demos</a>
@@ -32,15 +33,40 @@
     <p class="kicker">Songwriter · Producer · Guitarist — Seoul</p>
     <h1>Shane</h1>
     <div class="roles">
-      <div><span>K-pop · Pop</span></div>
+      <div class="pitch">I build K-pop and R&amp;B tracks around your vocal, from the first chords to the final guitar takes.</div>
       <div><span>Credits with</span> <b>The Rose · TNX (P NATION) · MIUSA · Woo Jin Young</b></div>
     </div>
     <div class="cta">
-      <a class="btn solid" href="demo.html">Listen to demos →</a>
-      <a class="btn ghost" href="mailto:julee209@naver.com">Contact</a>
+      <a class="btn solid" href="#videos">Listen to my work →</a>
+      <a class="btn ghost" href="mailto:julee209@naver.com?subject=Project%20inquiry%20for%20Shane&amp;body=Hi%20Shane%2C%0A%0AHere%E2%80%99s%20my%20demo%20or%20reference%20link%3A%20%0AI%E2%80%99m%20looking%20for%3A%20%0ATarget%20date%3A%20%0ABudget%20range%3A%20%0A">Start a project</a>
     </div>
   </div>
   <div class="photo"><img src="img/4.jpg" alt="Portrait of Shane"></div>
+</section>
+
+<section class="sec" id="services">
+  <div class="sec-head rise">
+    <h2>Services</h2>
+    <p>Based in Seoul · Available worldwide</p>
+  </div>
+  <div class="offers">
+    <article>
+      <h3>Guitar recording</h3>
+      <p>Send a rough mix and a reference. I’ll record rhythm parts, hooks or fills and deliver separate takes for your session.</p>
+      <a href="#guitar-example">Hear “WHY AM I” ↓</a>
+    </article>
+    <article>
+      <h3>Additional production</h3>
+      <p>Already have a track? I can rework the drums, build transitions or add live guitar around your existing vocal.</p>
+      <a href="#production-example">Hear my arrangement on “Yesterday” ↓</a>
+    </article>
+    <article>
+      <h3>Songwriting &amp; arrangement</h3>
+      <p>Start with a melody or voice memo. I’ll shape the chords and song structure with you, then produce a full instrumental and deliver the stems.</p>
+      <a href="#arrangement-example">Hear “My Answer” ↓</a>
+    </article>
+  </div>
+  <a class="btn solid" href="mailto:julee209@naver.com?subject=Project%20inquiry%20for%20Shane&amp;body=Hi%20Shane%2C%0A%0AHere%E2%80%99s%20my%20demo%20or%20reference%20link%3A%20%0AI%E2%80%99m%20looking%20for%3A%20%0ATarget%20date%3A%20%0ABudget%20range%3A%20%0A">Request a quote →</a>
 </section>
 
 <section class="sec" id="credits">
@@ -97,13 +123,13 @@
   <div class="videos">
     <div class="video rise"><div class="frame" data-id="-tjnA7E4sQk"></div>
       <div class="cap">Walking On Clouds <span>The Rose · Composer</span></div></div>
-    <div class="video rise"><div class="frame" data-id="C56sIQSguGI"></div>
+    <div class="video rise" id="guitar-example"><div class="frame" data-id="C56sIQSguGI"></div>
       <div class="cap">WHY AM I <span>Jun Hyeok (TNX) · Composer, Guitar</span></div></div>
     <div class="video rise"><div class="frame" data-id="mhNrbB0kzbM"></div>
       <div class="cap">Inhale <span>Tae Hun (TNX) · Composer, Guitar</span></div></div>
-    <div class="video rise"><div class="frame" data-id="XUOkXfaaP74"></div>
+    <div class="video rise" id="arrangement-example"><div class="frame" data-id="XUOkXfaaP74"></div>
       <div class="cap">My Answer <span>MIUSA · Composer, Arranger</span></div></div>
-    <div class="video rise"><div class="frame" data-id="cmM_rCPIsl4" data-list="OLAK5uy_neW_84X8WNcs-wZmBgU--5ZefIkjXr0Bw"></div>
+    <div class="video rise" id="production-example"><div class="frame" data-id="cmM_rCPIsl4" data-list="OLAK5uy_neW_84X8WNcs-wZmBgU--5ZefIkjXr0Bw"></div>
       <div class="cap">Yesterday <span>Woo Jin Young · Composer, Arranger, Guitar</span></div></div>
     <div class="video rise"><div class="frame" data-id="hunedQki3Yk"></div>
       <div class="cap">Closer <span>Woo Jin Young · Composer, Arranger, Guitar</span></div></div>
@@ -149,11 +175,23 @@ document.querySelectorAll('.frame').forEach(f=>{
   img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg'; img.alt=''; img.loading='lazy';
   img.onerror=()=>{img.onerror=null; img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
   f.appendChild(img);
+  f.setAttribute('role', 'button');
+  f.setAttribute('aria-label', 'Play ' + f.nextElementSibling.textContent.trim());
+  f.tabIndex = 0;
+  f.addEventListener('keydown', event => {
+    if (event.target === f && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      f.click();
+    }
+  });
   f.addEventListener('click',()=>{
     if(f.classList.contains('on')) return;
     const list=f.dataset.list?'&list='+f.dataset.list:'';
     f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1'+list+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     f.classList.add('on');
+    f.removeAttribute('role');
+    f.removeAttribute('tabindex');
+    f.querySelector('iframe').title = f.getAttribute('aria-label');
   });
 });
 
@@ -164,7 +202,7 @@ const navs=[...document.querySelectorAll('.top nav a[href^="#"]')];
 const nio=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting) navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
 }),{rootMargin:'-45% 0px -50% 0px'});
-['top','credits','videos','contact'].forEach(id=>nio.observe(document.getElementById(id)));
+['top','services','credits','videos','contact'].forEach(id=>nio.observe(document.getElementById(id)));
 
 // 전화번호는 데모와 같은 매니페스트에 잠겨 있다 — 데모 비밀번호로 푼다 (demo.html 과 같은 키, 같은 탭이면 공유)
 (()=>{
