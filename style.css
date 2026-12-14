@@ -209,12 +209,20 @@ nav.subtabs .n{font-family:var(--sans);font-size:13px;vertical-align:super;margi
 }
 .offers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 3vw;
   margin: 32px 0;
 }
 .offers article { display: flex; flex-direction: column; }
-.offers h3 { font: 400 clamp(28px, 2.6vw, 46px)/1.1 var(--serif); margin: 0; }
+.offers h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font: 400 clamp(26px, 2.6vw, 46px)/1.1 var(--serif);
+}
+.offers h3 span { font: 600 18px var(--sans); white-space: nowrap; }
 .offers p { max-width: 42ch; margin: 16px 0 22px; }
 .offers a { margin-top: auto; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .video:target { outline: 1px solid var(--muted); outline-offset: 6px; }
