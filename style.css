@@ -236,3 +236,13 @@ nav.subtabs .n{font-family:var(--sans);font-size:13px;vertical-align:super;margi
   .hero .photo { max-height: 40svh; }
   .hero .btn { padding: 12px 14px; font-size: 13px; }
 }
+
+#services {padding-bottom:80px}
+#services h1 {font:400 clamp(54px,7vw,110px)/1 var(--serif);margin:0;letter-spacing:-.035em}
+.terms,.policy {font:400 15px/1.55 var(--sans);color:var(--muted)}
+.terms {margin-top:14px}
+.policy,.offers article {border-top:1px solid #9998;padding-top:20px}
+.policy {margin:36px 0 24px;max-width:78ch}
+.policy strong {color:var(--fg)}
+.policy p {margin:6px 0}
+@media(max-width:560px){.top nav a[href="index.html#contact"]{display:none}}
